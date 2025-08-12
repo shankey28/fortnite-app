@@ -12,7 +12,6 @@ import logging
 logging.basicConfig(level=logging.INFO)
 
 
-# --- Configuration ---
 # Initialize Flask app
 app = Flask(__name__)
 
@@ -63,9 +62,6 @@ def chat():
             'message': user_message,
             'timestamp': datetime.datetime.now(tz=datetime.timezone.utc)
         })
-        # Log available models for debugging purposes
-        available_models = [m.name for m in genai.list_models() if 'generateContent' in m.supported_generation_methods]
-        logging.info(f"Available models for generateContent: {available_models}")
         # --- Generate AI response ---
         prompt = f"You are a helpful and knowledgeable Fortnite expert. Your name is 'Fortnite Bot'. Answer the following question concisely. Question: {user_message}"
         response = model.generate_content(prompt)
